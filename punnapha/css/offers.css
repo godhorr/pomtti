@@ -1,0 +1,365 @@
+/* css/offers.css — extracted from offers.html */
+
+/* ── Page Hero ── */
+    .page-hero {
+      height: 62vh;
+      min-height: 420px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 7rem 4rem 3.5rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(74,63,53,0.15) 0%, rgba(74,63,53,0.05) 50%, rgba(74,63,53,0.6) 100%),
+        url('../img/exterior/IMG_9614.JPG') center / cover no-repeat;
+      transform: scale(1.03);
+      animation: heroZoom 8s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.03); }
+      to   { transform: scale(1); }
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 2;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .page-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .page-hero-title em { font-style: italic; }
+
+    /* ── Main Wrap ── */
+    .offers-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 4rem;
+    }
+
+    /* ── Offer Cards ── */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .offer-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+    }
+
+    .offer-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .offer-card.featured {
+      border: 1.5px solid var(--gold);
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .offer-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .offer-card.featured .offer-img {
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .offer-body {
+      padding: 1.5rem;
+    }
+
+    .offer-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--gold-pale);
+      color: var(--gold);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .offer-tag.hot {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .offer-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .offer-card.featured .offer-title {
+      font-size: 2rem;
+    }
+
+    .offer-desc {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .offer-detail-list {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .offer-detail-list li {
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      padding: 0.4rem 0;
+      border-bottom: 0.5px solid rgba(184,151,90,0.15);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .offer-detail-list li:last-child { border-bottom: none; }
+
+    .offer-detail-list li::before {
+      content: '—';
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .offer-price-from {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .offer-price-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .offer-price-unit {
+      font-size: 0.78rem;
+      color: var(--warm-gray);
+    }
+
+    .offer-validity {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--cream);
+      border-left: 2px solid var(--gold);
+    }
+
+    .offer-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+    }
+
+    /* ── Newsletter strip ── */
+    .newsletter-strip {
+      background: var(--sand);
+      border: 0.5px solid var(--border);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .newsletter-text h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+    }
+
+    .newsletter-text p {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+      line-height: 1.75;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-right: none;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .newsletter-input:focus { border-color: var(--gold); }
+
+    .newsletter-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .newsletter-btn:hover { background: var(--gold-light); }
+
+    /* ── How to book strip ── */
+    .howto-section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--charcoal);
+    }
+
+    .howto-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .howto-step {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      line-height: 1.7;
+    }
+
+    /* ── CTA strip ── */
+    .offers-cta {
+      background: var(--sand);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .offers-cta h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .offers-cta p { font-size: 0.9rem; color: var(--warm-gray); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .offers-wrap       { padding: 2.5rem 1.25rem; }
+      .offers-grid       { grid-template-columns: 1fr; gap: 1.25rem; }
+      .offer-card.featured{ grid-template-columns: 1fr; }
+      .offer-card.featured .offer-img { height: 220px; }
+      .offer-img         { height: 200px; }
+      .newsletter-strip  { grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 1.5rem; }
+      .newsletter-form   { flex-direction: column; }
+      .newsletter-input  { border-right: 0.5px solid var(--border); border-bottom: none; }
+      .newsletter-btn    { width: 100%; padding: 0.85rem; }
+      .howto-steps       { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      .page-hero         { padding: 5rem 1.5rem 2.5rem; }
+      .page-hero-title   { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+      .offers-cta        { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.5rem; gap: 1.25rem; }
+      .offers-cta div    { width: 100%; }
+      .offers-cta a      { flex: 1; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .howto-steps       { grid-template-columns: 1fr; }
+      .offer-body        { padding: 1.5rem; }
+    }

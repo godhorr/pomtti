@@ -1,0 +1,411 @@
+/* ==========================================================
+   BOOKING.CSS — Availability checker + enquiry form
+   ========================================================== */
+
+/* ── Page Hero ── */
+.page-hero {
+  height: 52vh;
+  min-height: 360px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 7rem 4rem 3rem;
+  overflow: hidden;
+}
+
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(74,63,53,0.15) 0%, rgba(74,63,53,0.6) 100%),
+    url('../img/exterior/20240224_142310.jpg') center / cover no-repeat;
+  transform: scale(1.03);
+  animation: heroZoom 8s ease-out forwards;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.03); }
+  to   { transform: scale(1); }
+}
+
+.page-hero-content {
+  position: relative; z-index: 2;
+  animation: fadeUp 1s 0.2s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+}
+
+.page-hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.page-hero-title em { font-style: italic; }
+
+/* ── Main Layout ── */
+.booking-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* ── Block ── */
+.booking-block {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  padding: 2.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.block-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.block-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--charcoal);
+  margin-bottom: 0.6rem;
+}
+
+.block-title em { font-style: italic; }
+
+.block-divider {
+  width: 32px;
+  height: 0.5px;
+  background: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.block-desc {
+  font-size: 0.88rem;
+  color: var(--warm-gray);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Form elements ── */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 0.4rem;
+  font-weight: 400;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 0.5px solid var(--border);
+  padding: 0.7rem 0.9rem;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B8975A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-color: var(--cream);
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+textarea { resize: vertical; min-height: 90px; }
+
+/* ── Availability button ── */
+.avail-btn {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  padding: 0.95rem;
+  cursor: pointer;
+  margin-top: 0.25rem;
+  transition: background 0.3s;
+}
+
+.avail-btn:hover { background: var(--gold-light); }
+
+/* ── Availability result ── */
+.avail-result {
+  display: none;
+  margin-top: 1.25rem;
+}
+
+.avail-result.visible { display: block; }
+
+.avail-result-inner {
+  border: 0.5px solid var(--border);
+  background: var(--cream);
+  padding: 1.25rem;
+}
+
+.avail-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.avail-icon {
+  font-size: 1rem;
+  color: var(--white);
+  background: #3B6D11;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.avail-status-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.avail-status-desc {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+}
+
+.avail-price-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 0.5px solid var(--border);
+  padding-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.avail-price-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.avail-price-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.avail-price-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.avail-note {
+  font-size: 0.72rem;
+  color: var(--warm-gray);
+  line-height: 1.5;
+}
+
+/* ── Quick info grid ── */
+.quick-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 0.5px solid var(--border);
+  background: var(--white);
+}
+
+.quick-info-item {
+  padding: 0.85rem 1rem;
+  border-right: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.quick-info-item:nth-child(3),
+.quick-info-item:nth-child(6) { border-right: none; }
+
+.quick-info-item:nth-child(4),
+.quick-info-item:nth-child(5),
+.quick-info-item:nth-child(6) { border-bottom: none; }
+
+.qi-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.qi-val {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+/* ── Enquiry button ── */
+.enquiry-btn {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--charcoal);
+  color: var(--white);
+  border: none;
+  padding: 0.95rem;
+  cursor: pointer;
+  margin-top: 0.25rem;
+  transition: background 0.3s;
+}
+
+.enquiry-btn:hover { background: var(--warm-gray); }
+
+.form-note {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* ── Form success ── */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.form-success-icon {
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.form-success h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  color: var(--charcoal);
+}
+
+.form-success p {
+  font-size: 0.88rem;
+  color: var(--warm-gray);
+  line-height: 1.75;
+}
+
+/* ── Direct contact ── */
+.direct-contact {
+  background: var(--sand);
+  border: 0.5px solid var(--border);
+  padding: 1.5rem 2.25rem;
+}
+
+.direct-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 1rem;
+}
+
+.direct-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.direct-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.direct-link:hover { color: var(--gold); }
+
+.direct-icon {
+  width: 28px; height: 28px;
+  background: var(--sand-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .booking-wrap     { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; gap: 2rem; }
+  .page-hero        { padding: 5rem 1.5rem 2.5rem; }
+  .page-hero-title  { font-size: clamp(2.2rem, 7vw, 3.5rem); }
+  .form-row-2       { grid-template-columns: 1fr; }
+  .quick-info-grid  { grid-template-columns: 1fr 1fr; }
+  .quick-info-item:nth-child(3) { border-right: 0.5px solid var(--border); }
+  .quick-info-item:nth-child(2),
+  .quick-info-item:nth-child(4) { border-right: none; }
+  .quick-info-item:nth-child(5),
+  .quick-info-item:nth-child(6) { border-bottom: none; }
+  .quick-info-item:nth-child(3) { border-bottom: 0.5px solid var(--border); }
+}

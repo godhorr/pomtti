@@ -1,0 +1,283 @@
+/* css/faq.css — extracted from faq.html */
+
+/* ── Page Hero ── */
+    .page-hero {
+      height: 62vh;
+      min-height: 420px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 7rem 4rem 3.5rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(74,63,53,0.1) 0%, rgba(74,63,53,0.05) 50%, rgba(74,63,53,0.62) 100%),
+        url('../img/Dining/IMG_9538.JPG') center / cover no-repeat;
+      transform: scale(1.03);
+      animation: heroZoom 8s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.03); }
+      to   { transform: scale(1); }
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 2;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .page-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .page-hero-title em { font-style: italic; }
+
+    /* ── Main Layout ── */
+    .faq-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 2.5fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* ── Sidebar Nav ── */
+    .faq-sidebar {
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .faq-sidebar-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .faq-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .faq-nav a {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      text-decoration: none;
+      padding: 0.6rem 0;
+      border-bottom: 0.5px solid var(--border);
+      transition: color 0.25s, padding-left 0.25s;
+    }
+
+    .faq-nav a:hover {
+      color: var(--gold);
+      padding-left: 0.4rem;
+    }
+
+    .faq-nav a.active {
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .faq-sidebar-cta {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--sand);
+      border: 0.5px solid var(--border);
+    }
+
+    .faq-sidebar-cta p {
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      line-height: 1.7;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ── FAQ Content ── */
+    .faq-content { }
+
+    .faq-category {
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .faq-category-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .faq-cat-icon {
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    /* FAQ accordion */
+    .faq-item {
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .faq-item:first-of-type {
+      border-top: 0.5px solid var(--border);
+    }
+
+    .faq-q {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      user-select: none;
+      line-height: 1.5;
+    }
+
+    .faq-icon {
+      font-size: 1.3rem;
+      color: var(--gold);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+      line-height: 1.85;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 400px;
+      padding-bottom: 0.9rem;
+    }
+
+    .faq-a a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .faq-a a:hover { border-color: var(--gold); }
+
+    /* ── Still have questions ── */
+    .still-questions {
+      background: var(--sand);
+      border: 0.5px solid var(--border);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .still-questions h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+      color: var(--charcoal);
+    }
+
+    .still-questions p {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+    }
+
+    .contact-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .contact-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 1.25rem;
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.25s;
+    }
+
+    .contact-opt:hover { border-color: var(--gold); }
+
+    .contact-opt-icon {
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .contact-opt-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .contact-opt-desc {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      text-align: center;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .faq-wrap          { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.25rem; }
+      .faq-sidebar       { position: static; }
+      .faq-sidebar-cta   { display: none; }
+      .faq-nav           { display: none; }
+      .page-hero         { padding: 5rem 1.5rem 2.5rem; }
+      .page-hero-title   { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+      .faq-category-title{ font-size: 1.35rem; }
+      .contact-options   { grid-template-columns: 1fr; gap: 0.75rem; }
+      .still-questions   { padding: 1.75rem 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .faq-q             { font-size: 0.88rem; }
+      .faq-category      { margin-bottom: 1.75rem; }
+    }

@@ -1,0 +1,351 @@
+/* css/rates.css — extracted from rates.html */
+
+/* ── Page Hero ── */
+    .page-hero {
+      height: 62vh;
+      min-height: 420px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 7rem 4rem 3.5rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(74,63,53,0.15) 0%, rgba(74,63,53,0.65) 100%),
+        url('../img/interior/IMG_8227.JPG') center / cover no-repeat;
+      animation: heroZoom 8s ease-out forwards;
+      transform: scale(1.03);
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.03); }
+      to   { transform: scale(1); }
+    }
+
+    .page-hero-content {
+      position: relative; z-index: 2;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .page-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .page-hero-title em { font-style: italic; }
+
+    /* ── Main Content ── */
+    .rates-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 4rem;
+    }
+
+    /* ── Pricing Cards ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      padding: 2.2rem 1.75rem;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .price-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .price-card.featured {
+      background: #F5EDD8;
+      border: 1.5px solid var(--gold);
+      color: var(--charcoal);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -0.75rem; left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.9rem;
+      white-space: nowrap;
+    }
+
+    .price-season {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .price-dates {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .price-card.featured .price-dates { color: var(--warm-gray); }
+
+    .price-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--charcoal);
+      margin-bottom: 0.2rem;
+    }
+
+    .price-card.featured .price-amount { color: var(--charcoal); }
+
+    .price-unit {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      margin-bottom: 1.25rem;
+    }
+
+    .price-card.featured .price-unit { color: var(--warm-gray); }
+
+    .price-per-head {
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .price-features {
+      list-style: none;
+      border-top: 0.5px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .price-card.featured .price-features { border-color: var(--border); }
+
+    .price-features li {
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      padding: 0.45rem 0;
+      border-bottom: 0.5px solid rgba(184,151,90,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .price-card.featured .price-features li { color: var(--warm-gray); border-color: rgba(184,151,90,0.1); }
+
+    .price-features li::before {
+      content: '—';
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Policy Table ── */
+    .policy-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .policy-block h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .policy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 0.5px solid rgba(184,151,90,0.12);
+      gap: 1rem;
+    }
+
+    .policy-row:last-child { border-bottom: none; }
+
+    .policy-label {
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      flex-shrink: 0;
+    }
+
+    .policy-value {
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      font-weight: 400;
+      text-align: right;
+    }
+
+    /* ── Inclusions ── */
+    .inclusions-section {
+      background: var(--sand);
+      padding: 2.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .inclusions-section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+    }
+
+    .inclusions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .inclusion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .inclusion-dot {
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .inclusion-text {
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* ── FAQ ── */
+    .faq-section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-item {
+      border-top: 0.5px solid var(--border);
+      padding: 1.1rem 0;
+    }
+
+    .faq-item:last-child { border-bottom: 0.5px solid var(--border); }
+
+    .faq-q {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-top: 0.65rem;
+    }
+
+    /* ── CTA ── */
+    .rates-cta {
+      background: var(--sand-deep);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .rates-cta h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .rates-cta p {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .rates-wrap        { padding: 2.5rem 1.25rem; }
+      .pricing-grid      { grid-template-columns: 1fr; gap: 1rem; }
+      .policy-section    { grid-template-columns: 1fr; gap: 1.5rem; }
+      .inclusions-grid   { grid-template-columns: 1fr 1fr; }
+      .inclusions-section{ padding: 2rem 1.5rem; }
+      .page-hero         { padding: 5rem 1.5rem 2.5rem; }
+      .page-hero-title   { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+      .rates-cta         { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.5rem; gap: 1.25rem; }
+      .rates-cta div     { width: 100%; }
+      .rates-cta a       { flex: 1; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .inclusions-grid   { grid-template-columns: 1fr; }
+      .pricing-cards      { gap: 0.75rem; }
+      .howto-steps        { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    }
+    
+    @media (max-width: 400px) {
+      .howto-steps        { grid-template-columns: 1fr; }
+    }

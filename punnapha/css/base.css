@@ -1,0 +1,127 @@
+/* ==========================================================
+   BASE.CSS — Reset, Variables, Typography, Shared Utilities
+   ========================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Variables ── */
+:root {
+  --cream:      #F7F4EE;
+  --sand:       #E8E0D0;
+  --sand-deep:  #D9CEBC;
+  --gold:       #B8975A;
+  --gold-light: #D4B47A;
+  --gold-pale:  #F0E6D0;
+  --charcoal:   #4A3F35;
+  --warm-gray:  #7A6F68;
+  --white:      #FDFCFA;
+  --border:     rgba(184, 151, 90, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── Section Defaults ── */
+section {
+  padding: 3rem 4rem;
+}
+
+/* ── Shared Text Elements ── */
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 0.85rem;
+}
+
+.section-title em {
+  font-style: italic;
+}
+
+.section-divider {
+  width: 36px;
+  height: 0.5px;
+  background: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--white);
+  padding: 0.8rem 2.2rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+}
+
+.btn-ghost {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  border: 0.5px solid var(--border);
+  padding: 0.8rem 2.2rem;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  section {
+    padding: 2.5rem 1.5rem;
+  }
+}

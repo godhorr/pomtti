@@ -1,0 +1,202 @@
+/* ==========================================================
+   HEADER.CSS — Light tone navigation
+   ========================================================== */
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3.5rem;
+  transition: background 0.4s, padding 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(247, 244, 238, 0.97);
+  backdrop-filter: blur(10px);
+  padding: 0.85rem 3.5rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+/* ── Logo ── */
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.4s;
+}
+
+nav.scrolled .nav-logo {
+  color: var(--charcoal);
+}
+
+/* ── Links ── */
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+nav.scrolled .nav-links a {
+  color: var(--warm-gray);
+}
+
+.nav-links a:hover {
+  color: var(--gold) !important;
+}
+
+/* ── Book Now Button ── */
+.nav-book {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 0.5px solid var(--gold);
+  padding: 0.5rem 1.3rem;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-book:hover {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav         { padding: 1rem 1.5rem; }
+  nav.scrolled{ padding: 0.75rem 1.5rem; }
+  .nav-links  { display: none; }
+  .nav-book   { padding: 0.45rem 1rem; font-size: 0.72rem; }
+  .nav-logo   { font-size: 1rem; letter-spacing: 0.06em; }
+}
+
+/* ── Hamburger placeholder (future) ── */
+@media (max-width: 480px) {
+  nav         { padding: 0.85rem 1.25rem; }
+}
+
+/* ── Hamburger Button ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 101;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+  transition: background 0.4s;
+}
+
+nav.scrolled .nav-hamburger span {
+  background: var(--charcoal);
+}
+
+/* ── Mobile Overlay ── */
+.nav-mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--cream);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 3rem 2rem;
+}
+
+.nav-mobile-overlay.open {
+  display: flex;
+}
+
+.nav-mobile-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--warm-gray);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-mobile-links {
+  list-style: none;
+  text-align: center;
+  width: 100%;
+}
+
+.nav-mobile-links li {
+  border-bottom: 0.5px solid var(--border);
+}
+
+.nav-mobile-links li:first-child {
+  border-top: 0.5px solid var(--border);
+}
+
+.nav-mobile-links a {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+  padding: 1.1rem 0;
+  transition: color 0.25s;
+}
+
+.nav-mobile-links a:hover {
+  color: var(--gold);
+}
+
+.nav-mobile-book {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--gold);
+  padding: 0.85rem 2.5rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.nav-mobile-book:hover {
+  background: var(--gold-light);
+}
+
+/* ── Show hamburger on mobile ── */
+@media (max-width: 768px) {
+  .nav-hamburger  { display: flex; }
+  .nav-book       { display: none; }
+}

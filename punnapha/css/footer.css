@@ -1,0 +1,121 @@
+/* ==========================================================
+   FOOTER.CSS — Light tone footer
+   ========================================================== */
+
+footer {
+  background: var(--sand);
+  padding: 2.5rem 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  border-top: 0.5px solid var(--border);
+}
+
+/* ── Brand Column ── */
+.footer-brand .nav-logo {
+  color: var(--charcoal);
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 1.05rem;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+}
+
+/* ── Language Switcher ── */
+.footer-lang {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+
+.lang-btn {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  border: 0.5px solid var(--border);
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+  background: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Nav Columns ── */
+.footer-col h4 {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+  font-weight: 400;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  color: var(--warm-gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  background: var(--sand-deep);
+  border-top: 0.5px solid var(--border);
+  padding: 1.25rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+    padding: 2.5rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-lang { gap: 0.4rem; }
+}
